@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "mek_stripe_terminal",
     platforms: [
-        .iOS("15.0")
+        .iOS("18.0")
     ],
     products: [
         .library(name: "mek-stripe-terminal", targets: ["mek_stripe_terminal"])
