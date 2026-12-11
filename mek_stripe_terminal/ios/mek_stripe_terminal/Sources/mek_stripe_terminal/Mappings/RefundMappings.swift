@@ -4,7 +4,7 @@ import StripeTerminal
 extension Refund {
     func toApi() -> RefundApi {
         return RefundApi(
-            id: stripeId,
+            id: stripeId ?? "",
             amount: amount.toInt64(),
             chargeId: chargeId ?? "",
             createdInMilliseconds: created.toMillisecondsSinceEpoch(),
@@ -28,6 +28,8 @@ extension RefundStatus {
         case .failed:
             return .failed
         case .unknown:
+            return nil
+        case .canceled, .requiresAction:
             return nil
         @unknown default:
             fatalError()

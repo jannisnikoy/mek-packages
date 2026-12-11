@@ -11,7 +11,7 @@ extension PaymentIntent {
             captureMethod: captureMethod.toApi(),
             currency: currency,
             metadata: metadata ?? [:],
-            charges: charges.map { $0.toApi() },
+            charges: latestCharge.map { [$0.toApi()] } ?? [],
             paymentMethod: paymentMethod?.toApi(),
             paymentMethodId: paymentMethodId,
             amountDetails: amountDetails?.toApi(),
@@ -55,6 +55,8 @@ extension PaymentIntentStatus {
             return .succeeded
         case .requiresAction:
             return .requiresAction
+        case .requiresReauthorization:
+            return .requiresReauthorization
         @unknown default:
             fatalError("Not supported payment intent status: \(self)")
         }
